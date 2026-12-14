@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   Shield, Users, PawPrint, Sprout, Tag, Settings, BarChart3, Database,
-  ArrowRight, Lock, Home, RefreshCw, Activity, Bell, Clock, QrCode, Download,
+  ArrowRight, Lock, Home, RefreshCw, Activity, Bell, Clock, QrCode, Download, ExternalLink,
 } from 'lucide-react';
 import { useAdmin } from '@/hooks/useAdmin';
 import { supabase } from '@/lib/supabase';
@@ -270,12 +270,14 @@ export function AdminPage({ onNavigate, initialTab = 'overview' }: AdminPageProp
             mergedUsers = usersRes.data as AdminUser[];
           } else {
             // Fallback to profiles table query
-            let profsRes = await supabase.from('profiles').select('id, full_name, pet_name, phone, date_of_birth, role, created_at').limit(100);
+            const profsRes = await supabase.from('profiles').select('id, full_name, pet_name, phone, date_of_birth, role, created_at').limit(100);
+            let profilesData: any[] = profsRes.data || [];
             if (profsRes.error && (profsRes.error.message.includes('column') || profsRes.error.message.includes('phone') || profsRes.error.code === '42703')) {
-              profsRes = await supabase.from('profiles').select('id, full_name, pet_name, role, created_at').limit(100);
+              const fallbackRes = await supabase.from('profiles').select('id, full_name, pet_name, role, created_at').limit(100);
+              profilesData = fallbackRes.data || [];
             }
-            if (profsRes.data) {
-              mergedUsers = profsRes.data.map((p: any) => ({
+            if (profilesData.length) {
+              mergedUsers = profilesData.map((p: any) => ({
                 id: p.id,
                 full_name: p.full_name,
                 pet_name: p.pet_name,
