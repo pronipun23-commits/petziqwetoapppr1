@@ -9,7 +9,7 @@ import { QRCodeDisplay } from '@/components/QRCodeDisplay';
 import type { TagShape, TagColor } from '@/components/TagProductPreview';
 
 export type TargetStage = 'puppy' | 'adult' | 'bundle';
-export type TagSize = '35 mm' | '50 mm' | '60 mm';
+export type TagSize = '35 mm' | '50 mm' | '60 mm' | '35 mm + 50 mm (Bundle)';
 
 export interface BuySmartTagModalProps {
   isOpen: boolean;
@@ -240,7 +240,7 @@ export function BuySmartTagModal({
             order_number: orderNumber,
             tag_id: newTagId,
             pet_name: petName.trim(),
-            amount: price,
+            amount: totalPrice,
             shape,
             color,
           },
@@ -284,8 +284,8 @@ export function BuySmartTagModal({
           state: orderPayload.state,
           postal_code: orderPayload.postal_code,
           country: orderPayload.country,
-          quantity: 1,
-          amount: price,
+          quantity: targetStage === 'bundle' ? 2 : 1,
+          amount: totalPrice,
           payment_status: 'pending',
           shipping_status: 'processing',
           user_id: userId || '',
