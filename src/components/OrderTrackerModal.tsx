@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import {
   Package, Search, CheckCircle2, Clock, Truck, ShieldCheck,
-  AlertCircle, PhoneCall, ArrowRight, ExternalFill as _External,
+  AlertCircle, PhoneCall, ArrowRight,
   QrCode, Calendar, MapPin, Sparkles, RefreshCw, X
 } from 'lucide-react';
 import { supabase, isSupabaseConfigured } from '@/lib/supabase';
@@ -26,6 +26,7 @@ export interface OrderItem {
   created_at: string;
   tag_id?: string;
   pet_name?: string;
+  user_id?: string | null;
 }
 
 interface OrderTrackerModalProps {
